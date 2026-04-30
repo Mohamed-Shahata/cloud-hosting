@@ -2,17 +2,14 @@
   --main-color: #4f46e5;
   --hover-color: #4338ca;
   --bg-color: #0f172a;
+  --bg-color-nav: #0f172a;
   --text-color: #ffffff;
   --light-text: #cbd5f5;
 }
 
-/* HEADER */
 .header {
   width: 100%;
   background: var(--bg-color);
-  display: flex;
-  justify-content: flex-end;
-  padding: 10px 40px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -23,6 +20,9 @@
 }
 
 .btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
   color: var(--text-color);
   text-decoration: none;
   padding: 6px 14px;
@@ -43,7 +43,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 40px;
+  padding: 25px;
 }
 
 .logo {
@@ -60,6 +60,9 @@
 }
 
 .navItem a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   text-decoration: none;
   color: var(--light-text);
   font-size: 15px;
@@ -86,16 +89,62 @@
   width: 100%;
 }
 
-/* Responsive */
+/* زرار المينيو */
+.menuBtn {
+  display: none;
+  align-items: center;
+  font-size: 24px;
+  background: none;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.topBar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
 @media (max-width: 768px) {
-  .navbar {
-    flex-direction: column;
-    gap: 10px;
+  .logo {
+    display: none;
+  }
+  .menuBtn {
+    display: block;
   }
 
   .navLinks {
-    flex-wrap: wrap;
-    justify-content: center;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 60px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+
+    background: var(--bg-color-nav);
+
+    transform: translateX(-100%);
+    transition: 0.3s;
+  }
+
+  .showMenu {
+    transform: translateX(0);
+  }
+
+  .showMenu {
+    display: flex;
+  }
+
+  .navbar {
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 10px;
   }
 
   .header {
